@@ -2,6 +2,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import { ComposeIcon } from '@sanity/icons';
 import { relatedPageOptions } from '../objects/relatedPageOptions';
 import { requiredSlug, slugChangeWarning } from '../../lib/validation';
+import { massicHeroField, massicSectionMembers, massicSourceField } from '../../../src/massic-sections/sanity/schemas';
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -13,6 +14,22 @@ export const blogPost = defineType({
     { name: 'related', title: 'Related pages' },
   ],
   fields: [
+    massicHeroField,
+    massicSourceField,
+    defineField({
+      name: 'seoTitle',
+      title: 'Generated title tag',
+      type: 'string',
+      group: 'content',
+      hidden: ({ document, value }) => !document?.massicSource && !value,
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'Generated meta description',
+      type: 'text',
+      group: 'content',
+      hidden: ({ document, value }) => !document?.massicSource && !value,
+    }),
     defineField({
       name: 'title',
       title: 'Title',
@@ -102,6 +119,7 @@ export const blogPost = defineType({
       description:
         'Write the article in order. Use the image button in the toolbar to insert photos anywhere — as many as the story needs. Each image can have alt text and an optional caption.',
       of: [
+        ...massicSectionMembers,
         defineArrayMember({
           type: 'block',
           styles: [

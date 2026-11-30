@@ -1,0 +1,23 @@
+---
+import { object, safeHref, text } from '../types.ts';
+interface Props {
+  value?: unknown;
+  label?: string;
+  button?: boolean;
+}
+const { value, label, button } = Astro.props;
+const link = object(value);
+const href = safeHref(link.href);
+const caption = label || text(link.label);
+---
+
+{
+  caption &&
+    (href ? (
+      <a class={button ? 'ms-button' : 'ms-link'} href={href}>
+        {caption}
+      </a>
+    ) : (
+      <span>{caption}</span>
+    ))
+}

@@ -1,4 +1,5 @@
 import type { BlogContentBlock, BlogContentImage, BlogPost, ServiceSection } from './types';
+import { collectHeadings } from '../../massic-sections/core/headings';
 
 export interface TocItem {
   id: string;
@@ -91,19 +92,7 @@ export function getUnmatchedInlineImages(post: BlogPost): BlogContentImage[] {
 
 export function getArticleToc(post: BlogPost): TocItem[] {
   if (shouldUsePortableBody(post)) {
-    const used = new Set<string>();
-    const items: TocItem[] = [];
-    for (const block of post.contentBlocks ?? []) {
-      const entry =
-        block._type === 'heading' && (block.level === 2 || block.level === 3)
-          ? { title: block.text, level: block.level }
-          : block._type === 'faq' && block.title?.trim()
-            ? { title: block.title.trim(), level: 2 as const }
-            : null;
-      if (!entry) continue;
-      items.push({ id: uniqueHeadingId(entry.title, used), title: entry.title, level: entry.level });
-    }
-    return items;
+    return getPortableHeadings(post);
   }
 
   const used = new Set<string>();
@@ -135,18 +124,16 @@ export function getArticleBlocks(post: BlogPost): ArticleBlock[] {
   });
 }
 
-export function getPortableHeadingId(post: BlogPost, key: string): string | undefined {
-  const used = new Set<string>();
-  for (const block of post.contentBlocks ?? []) {
-    const title =
-      block._type === 'heading' && (block.level === 2 || block.level === 3)
-        ? block.text
-        : block._type === 'faq'
-          ? block.title?.trim()
-          : '';
-    if (!title) continue;
-    const id = uniqueHeadingId(title, used);
-    if (block._key === key) return id;
-  }
-  return undefined;
+export function getPortableHeadings(post: BlogPost): (TocItem & { key: string })[] {
+  const blocks = (post.contentBlocks ?? []).map((block) => (block._type === 'massicSection' ? block.section : block));
+  const subheadings = new Set<string>();
+  return collectHeadings(blocks, (value) => {
+    const block = value as BlogContentBlock;
+    if (block._type === 'heading' && (block.level === 2 || block.level === 3)) {
+      if (block.level === 3) subheadings.add(block._key);
+      return [{ key: block._key, text: block.text }];
+    }
+    const title = block._type === 'faq' && block.title?.trim();
+    return title ? [{ key: block._key, text: title }] : [];
+  }).map(({ key, id, text }) => ({ key, id, title: text, level: subheadings.has(key) ? 3 : 2 }));
 }

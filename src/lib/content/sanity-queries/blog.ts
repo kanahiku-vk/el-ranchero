@@ -2,6 +2,7 @@ import { PRIMARY_CTA_HREF, PRIMARY_CTA_LABEL } from '../../../config/cta';
 import { sanityClient } from '../../sanity/client';
 import { resolveContentImage } from '../../sanity/image';
 import type { BlogPost } from '../types';
+import { isMassicSection } from '../../../massic-sections/core/catalog';
 import { type FetchedImage } from './shared';
 import {
   type SanityBlogPost,
@@ -38,6 +39,7 @@ function normalizeBlogPost(post: SanityBlogPost): BlogPost {
     publishDate: post.publishDate,
     author: post.author,
     image,
+    massicHero: post.massicHero?.filter(isMassicSection),
     relatedPages: (post.relatedPages ?? []).map((key) => key.replace(/^\/+/, '')).filter(Boolean),
     meta: {
       title: metaTitle,
@@ -68,8 +70,8 @@ function normalizeBlogPost(post: SanityBlogPost): BlogPost {
 const BLOG_POST_CARD_PROJECTION = /* groq */ `
   title,
   "slug": slug.current,
-  "metaTitle": coalesce(metaTitle, meta.title, title, ""),
-  "metaDescription": coalesce(metaDescription, meta.description, excerpt, ""),
+  "metaTitle": coalesce(metaTitle, seoTitle, meta.title, title, ""),
+  "metaDescription": coalesce(metaDescription, seoDescription, meta.description, excerpt, ""),
   excerpt,
   publishDate,
   author,
@@ -86,6 +88,7 @@ const BLOG_POST_CARD_PROJECTION = /* groq */ `
 
 const BLOG_POST_PROJECTION = /* groq */ `
   ${BLOG_POST_CARD_PROJECTION},
+  massicHero[] {...},
   body[] {
     ...,
     _type == "image" => {

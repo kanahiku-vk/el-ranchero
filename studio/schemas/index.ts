@@ -36,6 +36,8 @@ import { imageWithAlt } from './objects/imageWithAlt';
 import { navLink, navSubLink } from './objects/navLink';
 import { link, buttonLink } from './objects/links';
 import { footerColumn, footerLink, socialLink } from './objects/footerColumn';
+import { createMassicSitePageSchema, massicSchemaTypes } from '../../src/massic-sections/sanity/schemas';
+import { isMassicPagePathReserved } from '../../src/lib/content/massicPageRoutes';
 
 export const schemaTypes = [
   // Documents
@@ -60,6 +62,8 @@ export const schemaTypes = [
   legalPage,
   locationsSubPage,
   blogPost,
+  createMassicSitePageSchema(isMassicPagePathReserved),
+  ...massicSchemaTypes,
   testimonial,
   menuCategory,
   menuItem,

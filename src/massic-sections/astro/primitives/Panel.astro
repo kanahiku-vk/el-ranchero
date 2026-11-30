@@ -1,0 +1,18 @@
+---
+import { sectionHeading, text, type Section } from '../types.ts';
+import Title from './Title.astro';
+interface Props {
+  section: Section;
+  headingId?: string;
+  headingLevel?: 1 | 2;
+  description?: boolean;
+  title?: boolean;
+}
+const { section, headingId, headingLevel, description = false, title = true } = Astro.props;
+---
+
+<div class="ms-stack ms-panel">
+  {title && <Title text={sectionHeading(section)} id={headingId} level={headingLevel} />}
+  {description && section.description && <p class="ms-muted">{text(section.description)}</p>}
+  <slot />
+</div>

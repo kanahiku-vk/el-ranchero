@@ -1,5 +1,6 @@
 import { resolveContentImage, type SanityImageFields } from '../../sanity/image';
 import type { BlogContentBlock, BlogPost, ContentImage } from '../types';
+import { isMassicSection } from '../../../massic-sections/core/catalog';
 
 export type SanityMarkDef = {
   _type: string;
@@ -240,6 +241,13 @@ export function portableTextToContentBlocks(body: SanityPortableBlock[] | null |
     if (skippedIndices.has(index)) return;
 
     const key = block._key || `block-${index}`;
+
+    if (isMassicSection(block)) {
+      flushList();
+      flushFaqSection();
+      result.push({ _type: 'massicSection', _key: key, section: block });
+      return;
+    }
 
     if (block._type === 'ctaButton' || block._type === 'button') {
       flushList();

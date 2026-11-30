@@ -274,6 +274,7 @@ export interface BlogPost {
   author?: string;
   image?: ContentImage;
   imagePlaceholder?: string;
+  massicHero?: import('../../massic-sections/core/links').Section[];
   meta: {
     title: string;
     description: string;
@@ -290,6 +291,7 @@ export interface BlogPost {
 }
 
 export type BlogContentBlock =
+  | { _type: 'massicSection'; _key: string; section: import('../../massic-sections/core/links').Section }
   | BlogContentParagraph
   | BlogContentHeading
   | BlogContentImage

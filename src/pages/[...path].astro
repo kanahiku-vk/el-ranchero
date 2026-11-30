@@ -1,0 +1,37 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getRedirectFor } from '~/lib/content';
+import { getMassicPage } from '~/lib/content/sanity-queries/massicPages';
+import { MassicBody, MassicSection, isMassicSection } from '~/massic-sections/astro';
+import { massicOptions } from '~/massic.config';
+
+export const prerender = false;
+
+const pathname = Astro.url.pathname;
+const moved = await getRedirectFor(pathname.replace(/\/$/, ''));
+if (moved) return Astro.redirect(moved.to, moved.permanent ? 301 : 302);
+
+const page = await getMassicPage(pathname);
+if (!page) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const hero = page.massicHero?.find(isMassicSection);
+const metadata = {
+  title: page.seoTitle || page.title,
+  description: page.seoDescription,
+  ignoreTitleTemplate: Boolean(page.seoTitle),
+};
+---
+
+<Layout {metadata}>
+  {
+    hero ? (
+      <MassicSection section={hero} options={massicOptions} headingLevel={1} />
+    ) : (
+      <h1 class="mx-auto max-w-container px-4 pt-8 font-heading text-h1 text-heading md:px-6">{page.title}</h1>
+    )
+  }
+  <MassicBody blocks={page.sections ?? []} options={massicOptions} />
+</Layout>

@@ -6,7 +6,9 @@ import Button from '~/components/ui/Button.astro';
 import BlogArticleImage from '~/components/blog/BlogArticleImage.astro';
 import BlogYelpReview from '~/components/blog/BlogYelpReview.astro';
 import BlogInstagramEmbed from '~/components/blog/BlogInstagramEmbed.astro';
-import { getPortableHeadingId } from '~/lib/content/blogArticle';
+import { getPortableHeadings } from '~/lib/content/blogArticle';
+import { MassicSection } from '~/massic-sections/astro';
+import { massicOptions } from '~/massic.config';
 import { paragraphClass, headingClass, h3Class, h4Class } from '~/components/blog/blogClasses';
 
 export interface Props {
@@ -15,12 +17,25 @@ export interface Props {
 
 const { post } = Astro.props;
 const contentBlocks = post.contentBlocks ?? [];
+const headingIds = new Map(getPortableHeadings(post).map(({ key, id }) => [key, id]));
 ---
 
 {
   contentBlocks.map((block) => {
+    if (block._type === 'massicSection') {
+      return (
+        <MassicSection
+          section={block.section}
+          options={massicOptions}
+          headingId={headingIds.get(block._key)}
+          {headingIds}
+          article
+        />
+      );
+    }
+
     if (block._type === 'heading' && block.level === 2) {
-      const headingId = getPortableHeadingId(post, block._key);
+      const headingId = headingIds.get(block._key);
       return (
         <h2 id={headingId} class:list={[headingClass, 'mt-10 md:mt-14 scroll-mt-[var(--blog-sticky-top,8.5rem)]']}>
           {block.text}
@@ -33,7 +48,7 @@ const contentBlocks = post.contentBlocks ?? [];
     }
 
     if (block._type === 'heading') {
-      const headingId = block.level === 3 ? getPortableHeadingId(post, block._key) : undefined;
+      const headingId = block.level === 3 ? headingIds.get(block._key) : undefined;
       return (
         <h3 id={headingId} class:list={[h3Class, 'scroll-mt-[var(--blog-sticky-top,8.5rem)]']}>
           {block.text}
@@ -151,7 +166,7 @@ const contentBlocks = post.contentBlocks ?? [];
     }
 
     if (block._type === 'faq') {
-      const faqHeadingId = block.title ? getPortableHeadingId(post, block._key) : undefined;
+      const faqHeadingId = block.title ? headingIds.get(block._key) : undefined;
       return (
         <div class="mt-6 mb-8">
           {block.title && (

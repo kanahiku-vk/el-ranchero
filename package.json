@@ -41,7 +41,8 @@
     "seed:menu-pages": "tsx --env-file=.env scripts/seed-menu-pages-to-sanity.ts",
     "seed:menu": "tsx --env-file=.env scripts/seed-menu-to-sanity.ts",
     "seed:real-reviews": "tsx --env-file=.env scripts/seed-real-reviews-to-sanity.ts",
-    "studio": "cd studio && npm run dev"
+    "studio": "cd studio && npm run dev",
+    "massic": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings src/massic-sections/cli/index.ts"
   },
   "dependencies": {
     "@astro-community/astro-embed-twitter": "^0.5.11",
@@ -58,6 +59,7 @@
     "astro-seo": "^1.1.0",
     "limax": "4.2.3",
     "lodash.merge": "^4.6.2",
+    "mdast-util-from-markdown": "^2.1.0",
     "resend": "^6.25.0",
     "swiper": "^14.2.0",
     "unpic": "^4.2.2"

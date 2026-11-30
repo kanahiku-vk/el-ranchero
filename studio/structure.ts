@@ -259,6 +259,8 @@ export const structure = (S: StructureBuilder) =>
             ])
         ),
 
+      S.documentTypeListItem('sitePage').title('Massic pages'),
+
       S.listItem()
         .title('Testimonials (shown on Reviews page & homepage)')
         .schemaType('testimonial')

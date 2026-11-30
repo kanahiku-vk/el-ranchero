@@ -2,8 +2,8 @@ import { defineCliConfig } from 'sanity/cli';
 
 export default defineCliConfig({
   api: {
-    projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? 'jntapqhj',
-    dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
+    projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? '6xvqkuxm',
+    dataset: process.env.SANITY_STUDIO_DATASET ?? 'test',
   },
-  studioHost: process.env.SANITY_STUDIO_HOSTNAME ?? 'el-ranchero',
+  studioHost: process.env.SANITY_STUDIO_HOSTNAME ?? 'el-ranchero-massic-pilot',
 });

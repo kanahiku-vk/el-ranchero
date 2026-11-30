@@ -8,10 +8,11 @@ export interface Props {
   toc: TocItem[];
   ctaTitle?: string;
   ctaHref?: string;
+  showCta?: boolean;
   variant?: 'sticky' | 'inline';
 }
 
-const { toc, ctaTitle = 'Have a question?', ctaHref = '/form', variant = 'sticky' } = Astro.props;
+const { toc, ctaTitle = 'Have a question?', ctaHref = '/form', showCta = true, variant = 'sticky' } = Astro.props;
 
 const isSticky = variant === 'sticky';
 const tocLinkClass = (level: 2 | 3) =>
@@ -67,7 +68,7 @@ const tocLinkClass = (level: 2 | 3) =>
   }
 
   {
-    isSticky && (
+    isSticky && showCta && (
       <div class:list={['rounded-lg bg-card-light p-5', toc.length > 0 && 'mt-8']}>
         <p class="text-[18px] md:text-[20px] font-sans font-medium leading-[130%] text-heading mb-4">{ctaTitle}</p>
         <div class="flex flex-col gap-1.5">

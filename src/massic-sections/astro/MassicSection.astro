@@ -1,0 +1,29 @@
+---
+import { resolveSectionRenderer } from './render.ts';
+import type { SectionProps } from './types.ts';
+
+type Props = SectionProps & { article?: boolean; surface?: 'base' | 'subtle' };
+const { section, article, surface, ...props } = Astro.props;
+const renderer = resolveSectionRenderer(section._type);
+const Layout = renderer?.Layout;
+---
+
+{
+  Layout && (
+    <section
+      class:list={['ms-block', article && 'ms-article-block', props.headingLevel === 1 && 'ms-lead']}
+      data-massic-section={section._type}
+      data-surface={!article && props.headingLevel !== 1 ? surface : undefined}
+    >
+      <div class="ms-frame">
+        {Astro.slots.has('default') ? (
+          <Layout {section} {...props} mode={renderer.mode}>
+            <slot />
+          </Layout>
+        ) : (
+          <Layout {section} {...props} mode={renderer.mode} />
+        )}
+      </div>
+    </section>
+  )
+}

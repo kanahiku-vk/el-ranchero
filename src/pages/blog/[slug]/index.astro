@@ -11,6 +11,8 @@ import { buildBlogPostingJson } from '~/config/schema';
 import { getFormattedDate } from '~/utils/utils';
 import { getBlogIndexContent, getBlogPost, getRedirectFor } from '~/lib/content';
 import { getArticleToc, getLeadInlineImages, shouldUsePortableBody } from '~/lib/content/blogArticle';
+import { MassicSection } from '~/massic-sections/astro';
+import { massicOptions } from '~/massic.config';
 
 export const prerender = false;
 
@@ -32,6 +34,8 @@ const usePortableBody = shouldUsePortableBody(post);
 const leadParagraphs = usePortableBody ? [] : post.heroParagraphs.length ? post.heroParagraphs : post.body;
 const leadImages = getLeadInlineImages(post);
 const toc = getArticleToc(post);
+const hero = post.massicHero?.[0];
+const isMassicPost = Boolean(hero || post.contentBlocks?.some((block) => block._type === 'massicSection'));
 
 const metadata = {
   title: post.meta.title,
@@ -57,7 +61,7 @@ const jsonLd = [
     </div>
     <div class="relative max-w-container mx-auto px-4 md:px-6 py-8 md:py-16 lg:py-20">
       <div class="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12 xl:gap-16 lg:items-start">
-        <BlogSidebar toc={toc} ctaTitle={c.postCtaTitle} ctaHref="/order-online" />
+        <BlogSidebar toc={toc} ctaTitle={c.postCtaTitle} ctaHref="/order-online" showCta={!isMassicPost} />
 
         <article class="min-w-0">
           <a href="/blog" class="btn-link gap-1 mb-6">
@@ -65,15 +69,26 @@ const jsonLd = [
             {c.backLabel}
           </a>
 
-          <h1
-            class="text-[42px] md:text-[56px] font-normal leading-[105%] tracking-tighter font-heading text-heading mb-4"
-          >
-            {post.title}
-          </h1>
-          <p class="text-[14px] md:text-[15px] font-medium text-blog mb-8">
-            <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
-            {post.author ? ` · ${post.author}` : ''}
-          </p>
+          {
+            hero ? (
+              <MassicSection section={hero} options={massicOptions} headingLevel={1} article>
+                <p class="text-[14px] font-medium text-blog md:text-[15px]">
+                  <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
+                  {post.author ? ` · ${post.author}` : ''}
+                </p>
+              </MassicSection>
+            ) : (
+              <>
+                <h1 class="text-[42px] md:text-[56px] font-normal leading-[105%] tracking-tighter font-heading text-heading mb-4">
+                  {post.title}
+                </h1>
+                <p class="text-[14px] md:text-[15px] font-medium text-blog mb-8">
+                  <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
+                  {post.author ? ` · ${post.author}` : ''}
+                </p>
+              </>
+            )
+          }
 
           {post.image?.src && <BlogArticleImage image={post.image} eager class="mb-8 mt-0" />}
 
@@ -105,9 +120,13 @@ const jsonLd = [
 
   <RelatedBlogs post={post} surface="grey" title={c.relatedHeading} />
 
-  <CTABanner
-    title={c.postCtaTitle}
-    subtitle={c.postCtaSubtitle}
-    actions={[{ variant: 'primary', text: c.postCtaButton.text, href: c.postCtaButton.href }]}
-  />
+  {
+    !isMassicPost && (
+      <CTABanner
+        title={c.postCtaTitle}
+        subtitle={c.postCtaSubtitle}
+        actions={[{ variant: 'primary', text: c.postCtaButton.text, href: c.postCtaButton.href }]}
+      />
+    )
+  }
 </Layout>

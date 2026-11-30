@@ -15,6 +15,7 @@ import { navigationData } from '../../data/navigation';
 import { meatOptions as fallbackMeatOptions, menuCategoryLinks } from '../../data/menu';
 import { menuItemSeed } from '../../data/menu-seed';
 import { MENU_SECTION_KEYS, type MenuSectionKey } from './menuSections';
+import { getMassicSitemapContent } from './sanity-queries/massicPages';
 
 const LEGAL_FOOTER_LINKS = [
   { text: 'Privacy Policy', href: '/privacy-policy' },
@@ -106,15 +107,15 @@ export interface SitemapEntry {
  * lastmod, and unpublished drafts are left out.
  */
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
-  const [sanityEntries, staticPaths] = await Promise.all([
+  const [blogEntries, pageEntries] = await Promise.all([
     getSanitySitemapContent().catch(() => []),
-    Promise.resolve(getDiscoveredStaticPaths()),
+    getMassicSitemapContent().catch(() => []),
   ]);
 
   const map = new Map<string, string | undefined>();
-  for (const path of staticPaths) map.set(path, undefined);
+  for (const path of getDiscoveredStaticPaths()) map.set(path, undefined);
 
-  for (const entry of sanityEntries) {
+  for (const entry of [...blogEntries, ...pageEntries]) {
     map.set(entry.path, entry.lastmod);
   }
 

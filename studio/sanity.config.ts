@@ -19,8 +19,8 @@ export default defineConfig({
   name: 'el-ranchero',
   title: 'El Ranchero',
 
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? 'jntapqhj',
-  dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? '6xvqkuxm',
+  dataset: process.env.SANITY_STUDIO_DATASET ?? 'test',
 
   plugins: [structureTool({ structure }), visionTool()],
 
