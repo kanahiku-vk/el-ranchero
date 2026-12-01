@@ -1,37 +1,4 @@
 @import 'tailwindcss';
-@import '../../massic-sections/styles/massic.css';
-
-:root {
-  --ms-surface: var(--aw-color-bg-page);
-  --ms-subtle: var(--aw-color-bg-section-grey);
-  --ms-text: var(--aw-color-text-default);
-  --ms-heading: var(--aw-color-text-heading);
-  --ms-muted: var(--aw-color-text-muted);
-  --ms-accent: var(--aw-color-accent);
-  --ms-action: var(--aw-color-btn-primary-bg);
-  --ms-action-text: var(--aw-color-btn-primary-text);
-  --ms-action-hover: var(--aw-color-btn-primary-bg-hover);
-  --ms-heading-font: var(--font-heading);
-  --ms-body-font: var(--font-sans);
-  --ms-h1-mobile: var(--aw-text-h1-mobile);
-  --ms-h1-desktop: var(--aw-text-h1);
-  --ms-h2-mobile: var(--aw-text-h2-mobile);
-  --ms-h2-desktop: var(--aw-text-h2);
-  --ms-h3-mobile: var(--aw-text-h3-mobile);
-  --ms-h3-desktop: var(--aw-text-h3);
-  --ms-heading-weight: var(--aw-weight-heading);
-  --ms-heading-leading: var(--aw-leading-h2);
-  --ms-card: var(--aw-color-bg-card);
-  --ms-border: var(--aw-color-card-border-outlined);
-  --ms-width: var(--max-width-container);
-  --ms-radius: var(--aw-radius);
-  --ms-button-radius: var(--aw-radius);
-  --ms-gutter-mobile: calc(var(--spacing) * 4);
-  --ms-gutter-desktop: calc(var(--spacing) * 6);
-  --ms-space-mobile: calc(var(--spacing) * 8);
-  --ms-space-desktop: calc(var(--spacing) * 16);
-  --ms-anchor-offset: var(--blog-sticky-top, 8.5rem);
-}
 
 @plugin "@tailwindcss/typography";
 

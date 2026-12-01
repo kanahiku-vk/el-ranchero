@@ -2,7 +2,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import { ComposeIcon } from '@sanity/icons';
 import { relatedPageOptions } from '../objects/relatedPageOptions';
 import { requiredSlug, slugChangeWarning } from '../../lib/validation';
-import { massicHeroField, massicSectionMembers, massicSourceField } from '../../../src/massic-sections/sanity/schemas';
+import { massicHeroField, massicSectionMembers, massicSourceField } from '@massic/sections/sanity';
 
 export const blogPost = defineType({
   name: 'blogPost',

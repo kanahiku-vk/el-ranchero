@@ -2,7 +2,7 @@ import { PRIMARY_CTA_HREF, PRIMARY_CTA_LABEL } from '../../../config/cta';
 import { sanityClient } from '../../sanity/client';
 import { resolveContentImage } from '../../sanity/image';
 import type { BlogPost } from '../types';
-import { isMassicSection } from '../../../massic-sections/core/catalog';
+import { isMassicSection } from '@massic/sections/core';
 import { type FetchedImage } from './shared';
 import {
   type SanityBlogPost,

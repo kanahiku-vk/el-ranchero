@@ -7,8 +7,7 @@ import BlogArticleImage from '~/components/blog/BlogArticleImage.astro';
 import BlogYelpReview from '~/components/blog/BlogYelpReview.astro';
 import BlogInstagramEmbed from '~/components/blog/BlogInstagramEmbed.astro';
 import { getPortableHeadings } from '~/lib/content/blogArticle';
-import { MassicSection } from '~/massic-sections/astro';
-import { massicOptions } from '~/massic.config';
+import { MassicSection } from '@massic/sections/astro';
 import { paragraphClass, headingClass, h3Class, h4Class } from '~/components/blog/blogClasses';
 
 export interface Props {
@@ -23,15 +22,7 @@ const headingIds = new Map(getPortableHeadings(post).map(({ key, id }) => [key, 
 {
   contentBlocks.map((block) => {
     if (block._type === 'massicSection') {
-      return (
-        <MassicSection
-          section={block.section}
-          options={massicOptions}
-          headingId={headingIds.get(block._key)}
-          {headingIds}
-          article
-        />
-      );
+      return <MassicSection section={block.section} headingId={headingIds.get(block._key)} {headingIds} article />;
     }
 
     if (block._type === 'heading' && block.level === 2) {

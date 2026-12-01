@@ -36,7 +36,7 @@ import { imageWithAlt } from './objects/imageWithAlt';
 import { navLink, navSubLink } from './objects/navLink';
 import { link, buttonLink } from './objects/links';
 import { footerColumn, footerLink, socialLink } from './objects/footerColumn';
-import { createMassicSitePageSchema, massicSchemaTypes } from '../../src/massic-sections/sanity/schemas';
+import { createMassicSitePageSchema, massicSchemaTypes } from '@massic/sections/sanity';
 import { isMassicPagePathReserved } from '../../src/lib/content/massicPageRoutes';
 
 export const schemaTypes = [

@@ -20,6 +20,7 @@ import astrowind from './vendor/integration';
 import { brandFontConfig } from './src/brand';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 
+import massic from '@massic/sections/integration';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const hasExternalScripts = false;
@@ -68,6 +69,7 @@ export default defineConfig({
   })),
 
   integrations: [
+    massic({ guide: { layout: './src/layouts/PageLayout.astro' } }),
     mdx(),
     icon({
       include: {

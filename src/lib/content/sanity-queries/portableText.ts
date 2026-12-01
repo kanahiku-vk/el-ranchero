@@ -1,6 +1,6 @@
 import { resolveContentImage, type SanityImageFields } from '../../sanity/image';
 import type { BlogContentBlock, BlogPost, ContentImage } from '../types';
-import { isMassicSection } from '../../../massic-sections/core/catalog';
+import { isMassicSection } from '@massic/sections/core';
 
 export type SanityMarkDef = {
   _type: string;

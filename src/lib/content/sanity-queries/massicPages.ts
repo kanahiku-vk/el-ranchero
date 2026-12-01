@@ -1,5 +1,5 @@
 import { sanityClient } from '../../sanity/client';
-import { pagePath } from '../../../massic-sections/core/links';
+import { pagePath } from '@massic/sections/core';
 import { isMassicPagePathReserved } from '../massicPageRoutes';
 
 interface MassicPage {

@@ -1,5 +1,5 @@
 import type { BlogContentBlock, BlogContentImage, BlogPost, ServiceSection } from './types';
-import { collectHeadings } from '../../massic-sections/core/headings';
+import { collectHeadings } from '@massic/sections/core';
 
 export interface TocItem {
   id: string;
