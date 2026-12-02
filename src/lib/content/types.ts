@@ -267,6 +267,7 @@ export type ServiceSection = (
 // ─── Blog ─────────────────────────────────────────────────────────────────────
 
 export interface BlogPost {
+  sanityRevision?: string;
   title: string;
   slug: string;
   excerpt: string;

@@ -12,5 +12,10 @@ export default defineMassicConfig({
     dataset: env.SANITY_DATASET || 'test',
     token: env.SANITY_API_TOKEN || undefined,
   },
-  render: { formFallback: { label: PRIMARY_CTA_LABEL, href: PRIMARY_CTA_HREF } },
+  render: {
+    formFallback: { label: PRIMARY_CTA_LABEL, href: PRIMARY_CTA_HREF },
+    band: 'full',
+    aligns: { 'contact:cta': 'center' },
+    classes: { bandButtonSecondary: 'btn-ghost-dark' },
+  },
 });

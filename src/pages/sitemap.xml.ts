@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { getSitemapEntries } from '~/lib/content';
 import { canonicalSiteOrigin, isIndexableHost } from '~/lib/indexing';
+import { getMovedPublicationPaths } from '~/lib/massic-publishing';
 
 function escapeXml(value: string) {
   return value
@@ -32,8 +33,10 @@ export const GET: APIRoute = async ({ request }) => {
   }
 
   const origin = canonicalSiteOrigin();
-  const entries = await getSitemapEntries();
+  const [entries, moved] = await Promise.all([getSitemapEntries(), getMovedPublicationPaths().catch(() => [])]);
+  const movedPaths = new Set(moved);
   const urls = entries
+    .filter(({ path }) => !movedPaths.has(path.replace(/\/$/, '')))
     .map((entry) => {
       const loc = `${origin}${entry.path === '/' ? '/' : entry.path}`;
       const lastmodTag = entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : '';

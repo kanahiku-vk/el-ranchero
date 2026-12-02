@@ -21,6 +21,7 @@ import { brandFontConfig } from './src/brand';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 
 import massic from '@massic/sections/integration';
+import { siteRedirects } from './src/config/massic-publishing';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const hasExternalScripts = false;
@@ -40,12 +41,7 @@ export default defineConfig({
     },
   }),
 
-  redirects: {
-    '/our-locations': '/locations',
-    '/terms-of-service': '/terms',
-    '/sitemap-index.xml': '/sitemap.xml',
-    '/sitemap-0.xml': '/sitemap.xml',
-  },
+  redirects: siteRedirects,
 
   // Hover/tap only. Prefetching every nav + footer URL on load contended with
   // the hero image and pushed LCP past 10s on a cold homepage.
@@ -69,7 +65,7 @@ export default defineConfig({
   })),
 
   integrations: [
-    massic({ layout: './src/layouts/PageLayout.astro' }),
+    massic({ layout: './src/layouts/PageLayout.astro', pages: false }),
     mdx(),
     icon({
       include: {

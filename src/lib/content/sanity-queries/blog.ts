@@ -33,6 +33,7 @@ function normalizeBlogPost(post: SanityBlogPost): BlogPost {
   const metaTitle = post.metaTitle || post.meta?.title || post.title;
   const metaDescription = post.metaDescription || post.meta?.description || excerpt;
   return {
+    sanityRevision: post.sanityRevision,
     title: post.title,
     slug: post.slug,
     excerpt,
@@ -87,6 +88,7 @@ const BLOG_POST_CARD_PROJECTION = /* groq */ `
 `;
 
 const BLOG_POST_PROJECTION = /* groq */ `
+  "sanityRevision": _rev,
   ${BLOG_POST_CARD_PROJECTION},
   ${massicBlogFields},
   body[] {
@@ -152,7 +154,8 @@ const BLOG_POSTS_QUERY = /* groq */ `
 `;
 
 const BLOG_POST_BY_SLUG_QUERY = /* groq */ `
-  *[_type == "blogPost" && slug.current == $slug][0] {
+  *[_type == "blogPost" && slug.current == $slug &&
+    select(defined($documentId) => _id == $documentId, !string::startsWith(_id, "massic-web-v2-"))][0] {
     ${BLOG_POST_PROJECTION}
   }
 `;
@@ -168,8 +171,11 @@ export async function getSanityBlogPosts(): Promise<BlogPost[]> {
   return (posts ?? []).filter((post) => post?.slug && post?.title).map(normalizeBlogPost);
 }
 
-export async function getSanityBlogPost(slug: string): Promise<BlogPost | null> {
-  const post = await sanityClient.fetch<SanityBlogPost | null>(BLOG_POST_BY_SLUG_QUERY, { slug });
+export async function getSanityBlogPost(slug: string, documentId?: string): Promise<BlogPost | null> {
+  const post = await sanityClient.fetch<SanityBlogPost | null>(BLOG_POST_BY_SLUG_QUERY, {
+    slug,
+    documentId: documentId ?? null,
+  });
   if (!post?.slug || !post.title) return null;
   return normalizeBlogPost(post);
 }

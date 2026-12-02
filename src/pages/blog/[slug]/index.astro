@@ -12,12 +12,17 @@ import { getFormattedDate } from '~/utils/utils';
 import { getBlogIndexContent, getBlogPost, getRedirectFor } from '~/lib/content';
 import { getArticleToc, getLeadInlineImages, shouldUsePortableBody } from '~/lib/content/blogArticle';
 import { MassicSection } from '@massic/sections/astro';
+import { getPublication, movedResponse } from '~/lib/massic-publishing';
 
 export const prerender = false;
 
 const slug = Astro.params.slug;
+const publication = await getPublication(Astro.url.pathname).catch(() => null);
+const movedPublication = publication?.redirect ? movedResponse(publication.redirect) : null;
+if (movedPublication) return movedPublication;
+const massicBlogDocumentId = publication?.blogDocumentId;
 const [post, c] = await Promise.all([
-  typeof slug === 'string' ? getBlogPost(slug) : Promise.resolve(undefined),
+  typeof slug === 'string' ? getBlogPost(slug, massicBlogDocumentId) : Promise.resolve(undefined),
   getBlogIndexContent(),
 ]);
 
@@ -34,6 +39,9 @@ const leadParagraphs = usePortableBody ? [] : post.heroParagraphs.length ? post.
 const leadImages = getLeadInlineImages(post);
 const toc = getArticleToc(post);
 const hero = post.massicHero?.[0];
+if (post.sanityRevision) {
+  Astro.response.headers.set('X-Massic-Revision', post.sanityRevision);
+}
 const isMassicPost = Boolean(hero || post.contentBlocks?.some((block) => block._type === 'massicSection'));
 
 const metadata = {

@@ -8,19 +8,30 @@ import Hero2 from '~/components/widgets/Hero2.astro';
 import LocationsBlocks from '~/components/widgets/LocationsBlocks.astro';
 import { getAboutContent } from '~/lib/content';
 import { paragraphsToHtml } from '~/lib/content/inlineLink';
+import PublishedMassicPage from '~/components/PublishedMassicPage.astro';
+import { getPublication, movedResponse } from '~/lib/massic-publishing';
 
-const c = await getAboutContent();
-const metadata = { title: c.seoTitle, description: c.seoDescription, ignoreTitleTemplate: true };
+const publication = await getPublication(Astro.url.pathname).catch(() => null);
+const moved = publication?.redirect ? movedResponse(publication.redirect) : null;
+if (moved) return moved;
+if (publication?.page) Astro.response.headers.set('X-Massic-Revision', publication.page._rev);
+const c = publication?.page ? null : await getAboutContent();
+const metadata = c ? { title: c.seoTitle, description: c.seoDescription, ignoreTitleTemplate: true } : undefined;
 ---
 
-<PageLayout metadata={metadata}>
-  <Hero2
-    variant="split-dark"
-    image={c.heroImage}
-    overlapHeader={false}
-    title={c.heroTitle}
-    content={paragraphsToHtml(c.heroParagraphs)}
-  />
+{publication?.page && <PublishedMassicPage page={publication.page} />}
+{
+  c && (
+    <PageLayout metadata={metadata}>
+      <Hero2
+        variant="split-dark"
+        image={c.heroImage}
+        overlapHeader={false}
+        title={c.heroTitle}
+        content={paragraphsToHtml(c.heroParagraphs)}
+      />
 
-  <LocationsBlocks blocks={c.blocks} />
-</PageLayout>
+      <LocationsBlocks blocks={c.blocks} />
+    </PageLayout>
+  )
+}

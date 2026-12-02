@@ -142,9 +142,9 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   }
 }
 
-export async function getBlogPost(slug: string): Promise<BlogPost | undefined> {
+export async function getBlogPost(slug: string, documentId?: string): Promise<BlogPost | undefined> {
   try {
-    return (await getSanityBlogPost(slug)) ?? undefined;
+    return (await getSanityBlogPost(slug, documentId)) ?? undefined;
   } catch (error) {
     console.warn(`Sanity blog post "${slug}" unavailable.`, error);
     return undefined;

@@ -1,0 +1,33 @@
+---
+import { MassicBody, MassicSection } from '@massic/sections/astro';
+import Layout from '~/layouts/PageLayout.astro';
+import type { PublicationPage } from '~/lib/massic-publishing';
+
+interface Props {
+  page: PublicationPage;
+}
+const { page } = Astro.props;
+const hero = page.massicHero?.[0];
+const metadata = {
+  title: page.seoTitle || page.title,
+  description: page.seoDescription,
+  ignoreTitleTemplate: Boolean(page.seoTitle),
+};
+---
+
+<Layout {metadata}>
+  {
+    hero ? (
+      <MassicSection section={hero} headingLevel={1} />
+    ) : (
+      <section class="ms-block ms-lead">
+        <div class="ms-frame">
+          <div class="ms-inner">
+            <h1 class="ms-title">{page.title}</h1>
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <MassicBody blocks={page.sections ?? []} />
+</Layout>
