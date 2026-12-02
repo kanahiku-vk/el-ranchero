@@ -69,7 +69,7 @@ export default defineConfig({
   })),
 
   integrations: [
-    massic({ guide: { layout: './src/layouts/PageLayout.astro' } }),
+    massic({ layout: './src/layouts/PageLayout.astro' }),
     mdx(),
     icon({
       include: {

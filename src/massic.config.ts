@@ -1,13 +1,16 @@
-import { PRIMARY_CTA_HREF, PRIMARY_CTA_LABEL } from './config/cta.ts';
-import { isMassicPagePathReserved } from './lib/content/massicPageRoutes.ts';
+// Connects this site to @massic/sections. Loaded by Astro and by the `massic` CLI (plain Node),
+// so keep imports to plain .ts/.js files (no .astro, no ~ aliases).
 import { defineMassicConfig } from '@massic/sections/core';
+import { PRIMARY_CTA_HREF, PRIMARY_CTA_LABEL } from './config/cta.ts';
 
-const env = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env ?? process.env;
+const env: Record<string, string | undefined> =
+  (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env ?? process.env;
 
-const massicConfig = defineMassicConfig({
-  sanity: { projectId: env.SANITY_PROJECT_ID ?? '', dataset: env.SANITY_DATASET || 'test' },
-  isReservedPath: isMassicPagePathReserved,
+export default defineMassicConfig({
+  sanity: {
+    projectId: env.SANITY_PROJECT_ID ?? env.PUBLIC_SANITY_PROJECT_ID ?? '',
+    dataset: env.SANITY_DATASET || 'test',
+    token: env.SANITY_API_TOKEN || undefined,
+  },
   render: { formFallback: { label: PRIMARY_CTA_LABEL, href: PRIMARY_CTA_HREF } },
 });
-
-export default massicConfig;

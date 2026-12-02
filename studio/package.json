@@ -9,7 +9,7 @@
     "manage": "sanity manage"
   },
   "dependencies": {
-    "@massic/sections": "^0.1.0",
+    "@massic/sections": "^0.2.0",
     "@sanity/vision": "^3",
     "react": "^18",
     "react-dom": "^18",

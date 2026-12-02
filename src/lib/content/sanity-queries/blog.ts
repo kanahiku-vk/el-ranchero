@@ -2,7 +2,7 @@ import { PRIMARY_CTA_HREF, PRIMARY_CTA_LABEL } from '../../../config/cta';
 import { sanityClient } from '../../sanity/client';
 import { resolveContentImage } from '../../sanity/image';
 import type { BlogPost } from '../types';
-import { isMassicSection } from '@massic/sections/core';
+import { isMassicSection, massicBlogFields } from '@massic/sections/core';
 import { type FetchedImage } from './shared';
 import {
   type SanityBlogPost,
@@ -88,7 +88,7 @@ const BLOG_POST_CARD_PROJECTION = /* groq */ `
 
 const BLOG_POST_PROJECTION = /* groq */ `
   ${BLOG_POST_CARD_PROJECTION},
-  massicHero[] {...},
+  ${massicBlogFields},
   body[] {
     ...,
     _type == "image" => {

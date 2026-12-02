@@ -15,7 +15,7 @@ import { navigationData } from '../../data/navigation';
 import { meatOptions as fallbackMeatOptions, menuCategoryLinks } from '../../data/menu';
 import { menuItemSeed } from '../../data/menu-seed';
 import { MENU_SECTION_KEYS, type MenuSectionKey } from './menuSections';
-import { getMassicSitemapContent } from './sanity-queries/massicPages';
+import { getMassicPagePaths } from '@massic/sections/astro';
 
 const LEGAL_FOOTER_LINKS = [
   { text: 'Privacy Policy', href: '/privacy-policy' },
@@ -109,7 +109,7 @@ export interface SitemapEntry {
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   const [blogEntries, pageEntries] = await Promise.all([
     getSanitySitemapContent().catch(() => []),
-    getMassicSitemapContent().catch(() => []),
+    getMassicPagePaths().catch(() => []),
   ]);
 
   const map = new Map<string, string | undefined>();

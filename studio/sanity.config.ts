@@ -5,6 +5,7 @@ import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas';
 import { structure, singletonTypes } from './structure';
 
+import { withMassicSchema } from '@massic/sections/sanity';
 /** Fixed-URL documents: edited in place, never created from the "+" menu. */
 const fixedTypes = new Set([
   ...singletonTypes,
@@ -29,6 +30,6 @@ export default defineConfig({
   },
 
   schema: {
-    types: schemaTypes,
+    types: withMassicSchema(schemaTypes),
   },
 });

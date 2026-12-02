@@ -42,7 +42,6 @@
     "seed:menu": "tsx --env-file=.env scripts/seed-menu-to-sanity.ts",
     "seed:real-reviews": "tsx --env-file=.env scripts/seed-real-reviews-to-sanity.ts",
     "studio": "cd studio && npm run dev",
-    "massic": "massic",
     "check:massic": "massic doctor"
   },
   "dependencies": {
@@ -52,7 +51,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/vercel": "^11.0.9",
-    "@massic/sections": "^0.1.0",
+    "@massic/sections": "^0.2.0",
     "@sanity/client": "^8.4.0",
     "@sanity/image-url": "^2.1.1",
     "@vercel/speed-insights": "^2.0.0",
@@ -61,7 +60,6 @@
     "astro-seo": "^1.1.0",
     "limax": "4.2.3",
     "lodash.merge": "^4.6.2",
-    "mdast-util-from-markdown": "^2.1.0",
     "resend": "^6.25.0",
     "swiper": "^14.2.0",
     "unpic": "^4.2.2"
