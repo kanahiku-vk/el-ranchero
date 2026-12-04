@@ -1,19 +1,20 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { canonicalSiteOrigin, isIndexableHost } from '~/lib/indexing';
+import { isIndexableHost, sitemapOriginForHost } from '~/lib/indexing';
 
 export const GET: APIRoute = ({ request }) => {
-  const indexable = isIndexableHost(request.headers.get('host'));
-  const origin = canonicalSiteOrigin();
+  const host = new URL(request.url).host;
+  const indexable = isIndexableHost(host);
+  const origin = sitemapOriginForHost(host);
 
-  const body = indexable
+  const body = origin
     ? [
         'User-agent: *',
         'Allow: /',
         '',
         `Sitemap: ${origin}/sitemap.xml`,
-        `Sitemap: ${origin}/sitemap-index.xml`,
+        ...(indexable ? [`Sitemap: ${origin}/sitemap-index.xml`] : []),
         '',
       ].join('\n')
     : ['User-agent: *', 'Disallow: /', ''].join('\n');

@@ -33,7 +33,6 @@ const isrBypassToken = process.env.ISR_BYPASS_TOKEN || 'dev-isr-bypass-token-32-
 export default defineConfig({
   output: 'server',
   adapter: vercel({
-    edgeMiddleware: true,
     isr: {
       expiration: 60 * 5,
       bypassToken: isrBypassToken,
@@ -65,7 +64,11 @@ export default defineConfig({
   })),
 
   integrations: [
-    massic({ layout: './src/layouts/PageLayout.astro', pages: false }),
+    massic({
+      layout: './src/layouts/PageLayout.astro',
+      pages: false,
+      publishing: { workspace: 'el-ranchero', profile: 'el-ranchero' },
+    }),
     mdx(),
     icon({
       include: {

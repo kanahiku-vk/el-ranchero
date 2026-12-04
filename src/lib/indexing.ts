@@ -1,5 +1,7 @@
 import { site, siteOrigin } from '~/config/site';
 
+const pilotHost = 'el-ranchero-massic-pilot.vercel.app';
+
 function hostnameOf(value: string): string | null {
   try {
     return new URL(value).hostname.toLowerCase();
@@ -49,12 +51,16 @@ export function indexableHosts(): Set<string> {
 }
 
 /**
- * Indexing is allowed only on the real domain. Temp hosts (*.vercel.app, localhost)
- * stay noindex/disallow.
+ * Indexing is allowed only on the real domain. Temporary hosts remain noindex.
  */
 export function isIndexableHost(hostHeader: string | null | undefined): boolean {
   if (!hostHeader) return false;
   const hostname = hostHeader.split(':')[0]?.toLowerCase();
   if (!hostname || isTemporaryHost(hostname)) return false;
   return indexableHosts().has(hostname);
+}
+
+export function sitemapOriginForHost(host: string): string | null {
+  if (host.toLowerCase() === pilotHost) return `https://${pilotHost}`;
+  return isIndexableHost(host) ? canonicalSiteOrigin() : null;
 }
