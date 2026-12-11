@@ -333,3 +333,8 @@ CNAME   www   cname.vercel-dns.com    DNS only
 - Hardcode hex in components
 - Put Resend / Turnstile secrets on Vercel
 - Orange-cloud the client domain on Cloudflare (breaks Vercel SSL)
+
+## Massic Sections updates
+
+This repo groups Astro and Studio updates in one Renovate PR and auto-merges after CI passes.
+See [automatic client updates](https://github.com/kanahiku-vk/massic-sections#automatic-client-updates) to enroll another site.
