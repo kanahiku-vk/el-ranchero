@@ -1,6 +1,4 @@
 {
   "forkProcessing": "enabled",
-  "extends": [
-    "github>kanahiku-vk/massic-sections:renovate-client"
-  ]
+  "extends": ["github>kanahiku-vk/massic-sections:renovate-client"]
 }
