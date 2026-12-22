@@ -13,6 +13,12 @@ export default defineMassicConfig({
     token: env.SANITY_API_TOKEN || undefined,
   },
   render: {
+    widgetResolvers: {
+      location_map: () => {
+        const googleMapsEmbedKey = env.PUBLIC_GOOGLE_MAPS_EMBED_KEY?.trim();
+        return googleMapsEmbedKey ? { googleMapsEmbedKey } : undefined;
+      },
+    },
     formFallback: { label: PRIMARY_CTA_LABEL, href: PRIMARY_CTA_HREF },
     band: 'full',
     aligns: { 'contact:cta': 'center' },
